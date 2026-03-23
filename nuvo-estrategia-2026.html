@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUVO — Estratégia de Negócio 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #3e6775;
+    --teal-dark: #2a4f5c;
+    --teal-light: #d4e8ee;
+    --teal-xlight: #f0f7f9;
+    --black: #000000;
+    --gray-dark: #414141;
+    --gray-mid: #888;
+    --gray-light: #e6e4e1;
+    --gray-xlight: #f2f2f2;
+    --white: #fff;
+    --amber: #c98a3d;
+    --amber-light: #fdf3e3;
+    --green: #3d7a5e;
+    --green-light: #e8f5ef;
+    --red: #c0392b;
+    --red-light: #fdeaea;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gray-xlight);
+    color: var(--gray-dark);
+    line-height: 1.6;
+  }
+
+  /* COVER */
+  .cover {
+    background: var(--teal);
+    color: var(--white);
+    padding: 80px 60px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -120px; left: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .cover-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  .cover-logo span { font-style: italic; font-weight: 400; }
+  .cover-tagline {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    opacity: 0.6;
+    margin-bottom: 60px;
+  }
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.1;
+    max-width: 640px;
+    margin-bottom: 20px;
+  }
+  .cover-sub {
+    font-size: 16px;
+    opacity: 0.75;
+    max-width: 480px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 40px;
+    font-size: 13px;
+    opacity: 0.6;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 28px;
+  }
+  .cover-meta strong { display: block; font-size: 22px; font-weight: 600; opacity: 1; color: var(--white); }
+
+  /* SECTIONS */
+  section { padding: 64px 60px; }
+  section:nth-child(even) { background: var(--white); }
+
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.15;
+    margin-bottom: 32px;
+  }
+  h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 8px;
+  }
+  p { font-size: 15px; color: var(--gray-dark); margin-bottom: 16px; line-height: 1.7; }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: 12px;
+    padding: 24px 22px;
+  }
+  .card.teal { background: var(--teal); color: var(--white); border-color: var(--teal); }
+  .card.teal h3, .card.teal p, .card.teal .card-num { color: var(--white); }
+  .card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .card-num .unit { font-size: 18px; font-weight: 400; }
+  .card-label { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.5; margin-bottom: 4px; }
+  .card h3 { font-size: 14px; }
+  .card p { font-size: 13px; margin-bottom: 0; opacity: 0.75; }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--gray-light);
+    margin: 32px 0;
+  }
+
+  /* PILLARS */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--gray-light);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .pillar {
+    padding: 28px 24px;
+    border-right: 1px solid var(--gray-light);
+    position: relative;
+  }
+  .pillar:last-child { border-right: none; }
+  .pillar-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--gray-light);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .pillar h3 { font-size: 16px; color: var(--teal); margin-bottom: 8px; }
+  .pillar p { font-size: 13px; margin-bottom: 0; }
+
+  /* PHASES TIMELINE */
+  .phases {
+    position: relative;
+    padding-left: 40px;
+  }
+  .phases::before {
+    content: '';
+    position: absolute;
+    left: 11px; top: 12px; bottom: 12px;
+    width: 2px;
+    background: var(--gray-light);
+  }
+  .phase {
+    position: relative;
+    margin-bottom: 40px;
+    padding-bottom: 0;
+  }
+  .phase:last-child { margin-bottom: 0; }
+  .phase-dot {
+    position: absolute;
+    left: -32px;
+    top: 6px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .phase-dot.filled { background: var(--teal); color: var(--white); border-color: var(--teal); }
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .phase-period {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gray-mid);
+    font-weight: 500;
+  }
+  .phase-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .phase-tag.base { background: var(--teal-xlight); color: var(--teal); }
+  .phase-tag.grow { background: var(--amber-light); color: var(--amber); }
+  .phase-tag.scale { background: var(--green-light); color: var(--green); }
+  .phase h3 { font-size: 18px; margin-bottom: 8px; }
+  .phase-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .phase-block {
+    background: var(--gray-xlight);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .phase-block.highlight { background: var(--teal-xlight); border-left: 3px solid var(--teal); }
+  .phase-block h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--gray-mid); margin-bottom: 6px; font-weight: 600; }
+  .phase-block ul { list-style: none; }
+  .phase-block ul li { font-size: 13px; padding: 2px 0; color: var(--gray-dark); }
+  .phase-block ul li::before { content: '→ '; color: var(--teal); font-weight: 600; }
+  .meta-row {
+    display: flex;
+    gap: 24px;
+    margin-top: 10px;
+  }
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .meta-item span:first-child { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--gray-mid); font-weight: 500; }
+  .meta-item span:last-child { font-size: 15px; font-weight: 600; color: var(--black); }
+
+  /* MONTHLY TABLE */
+  .monthly-table-wrap { overflow-x: auto; }
+  table.monthly {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.monthly th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gray-mid);
+    font-weight: 600;
+    padding: 10px 14px;
+    border-bottom: 2px solid var(--gray-light);
+    white-space: nowrap;
+  }
+  table.monthly td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--gray-xlight);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  table.monthly tr:last-child td { border-bottom: none; }
+  table.monthly tr:hover td { background: var(--gray-xlight); }
+  .month-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .badge-base { background: var(--teal-xlight); color: var(--teal); }
+  .badge-grow { background: var(--amber-light); color: var(--amber); }
+  .badge-scale { background: var(--green-light); color: var(--green); }
+
+  /* REVENUE TABLE */
+  table.revenue {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  table.revenue th {
+    text-align: right;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gray-mid);
+    font-weight: 600;
+    padding: 10px 14px;
+    border-bottom: 2px solid var(--gray-light);
+  }
+  table.revenue th:first-child { text-align: left; }
+  table.revenue td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--gray-xlight);
+    text-align: right;
+  }
+  table.revenue td:first-child { text-align: left; font-weight: 500; }
+  table.revenue tr:last-child td { border-bottom: none; font-weight: 600; background: var(--gray-xlight); }
+  .val-pos { color: var(--green); }
+  .val-neg { color: var(--red); }
+
+  /* CHANNELS */
+  .channels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .channel-card {
+    border: 1px solid var(--gray-light);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .channel-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--teal-xlight);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
+    font-size: 18px;
+  }
+  .channel-card h3 { margin-bottom: 6px; }
+  .channel-card ul { list-style: none; margin-top: 10px; }
+  .channel-card ul li { font-size: 13px; padding: 3px 0; color: var(--gray-mid); }
+  .channel-card ul li::before { content: '· '; font-weight: 700; color: var(--teal); }
+  .channel-pct {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  /* KPI */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .kpi {
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: 10px;
+    padding: 20px 18px;
+    text-align: center;
+  }
+  .kpi-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .kpi-name { font-size: 12px; color: var(--gray-mid); text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
+  .kpi-freq { font-size: 11px; color: var(--gray-light); margin-top: 4px; }
+
+  /* ACTION LIST */
+  .actions-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .action-group h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gray-mid);
+    font-weight: 600;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gray-light);
+  }
+  .action-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+  .action-num {
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .action-item p { font-size: 14px; margin-bottom: 0; }
+  .action-item p strong { color: var(--black); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 48px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  footer .logo-f {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  footer p { font-size: 13px; opacity: 0.4; margin: 0; }
+  footer .contacts { text-align: right; }
+  footer .contacts a { color: rgba(255,255,255,0.5); font-size: 13px; display: block; text-decoration: none; margin-top: 4px; }
+
+  @media (max-width: 768px) {
+    section, .cover { padding: 40px 24px; }
+    .cover-title { font-size: 34px; }
+    .pillars { grid-template-columns: 1fr; }
+    .pillars .pillar { border-right: none; border-bottom: 1px solid var(--gray-light); }
+    .phase-body { grid-template-columns: 1fr; }
+    .channels-grid { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .actions-cols { grid-template-columns: 1fr; }
+    .cover-meta { flex-direction: column; gap: 16px; }
+    footer { flex-direction: column; gap: 24px; }
+    footer .contacts { text-align: left; }
+  }
+
+  /* PRINT */
+  @media print {
+    section, .cover { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-logo">nú<span>vo</span></div>
+  <div class="cover-tagline">A gente não cria só conteúdo. Criamos presença.</div>
+  <div class="cover-title">Estratégia de Negócio 2026</div>
+  <div class="cover-sub">Foco em Processo Comercial, CRM e Estruturação de Vendas B2B — Abril a Dezembro de 2026</div>
+  <div class="cover-meta">
+    <div><strong>9</strong> meses de execução</div>
+    <div><strong>3</strong> fases estratégicas</div>
+    <div><strong>R$4,5k–30k</strong> ticket médio</div>
+    <div><strong>Abril 2026</strong> início</div>
+  </div>
+</div>
+
+<!-- VISÃO GERAL -->
+<section>
+  <div class="section-label">01 — Visão Geral</div>
+  <h2>Onde queremos chegar até dezembro</h2>
+  <p>A NUVO amplia seu posicionamento de produtora criativa para também ser referência em <strong>estruturação comercial e processos de vendas B2B</strong>. A oferta central são consultorias e implementações de processo comercial, CRM e playbooks de vendas — serviços de alto valor e recorrência natural.</p>
+
+  <div class="cards-grid">
+    <div class="card teal">
+      <div class="card-num">R$300k<span class="unit"></span></div>
+      <div class="card-label">Meta de receita</div>
+      <h3>Faturamento anual (abr–dez)</h3>
+      <p>Baseado em mix de projetos isolados (R$5k–30k) e clientes recorrentes (R$2–4k/mês)</p>
+    </div>
+    <div class="card">
+      <div class="card-num">12<span class="unit">+</span></div>
+      <div class="card-label">Clientes ativos</div>
+      <h3>Contratos fechados</h3>
+      <p>Meta até dezembro, somando projetos pontuais e mensalidades recorrentes</p>
+    </div>
+    <div class="card">
+      <div class="card-num">3<span class="unit">x</span></div>
+      <div class="card-label">Canais simultâneos</div>
+      <h3>Outbound + Inbound + Pago</h3>
+      <p>Prospecção ativa, conteúdo no Instagram/LinkedIn e tráfego pago rodando em paralelo</p>
+    </div>
+    <div class="card">
+      <div class="card-num">30<span class="unit">d</span></div>
+      <div class="card-label">Tempo até 1º cliente</div>
+      <h3>Primeiro resultado</h3>
+      <p>Meta: fechar o 1º contrato de processo comercial até o final de abril</p>
+    </div>
+  </div>
+</section>
+
+<!-- PILARES -->
+<section>
+  <div class="section-label">02 — Fundação Estratégica</div>
+  <h2>Os três pilares da operação</h2>
+  <p>Tudo que a NUVO vai fazer em 2026 nessa vertical se sustenta em três pilares que se alimentam mutuamente.</p>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-num">01</div>
+      <h3>Posicionamento e Autoridade</h3>
+      <p>Conteúdo no Instagram e LinkedIn sobre processo comercial, funil, CRM e fechamento. A NUVO precisa ser vista como especialista antes de ser contratada.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">02</div>
+      <h3>Geração Ativa de Oportunidades</h3>
+      <p>Prospecção outbound estruturada com ICP definido, cadência de contato, script validado e CRM próprio funcionando do dia 1.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">03</div>
+      <h3>Conversão e Entrega</h3>
+      <p>Processo de proposta fechada (como o método documentado), onboarding padronizado e resultados mensuráveis que geram indicações.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FASES -->
+<section>
+  <div class="section-label">03 — Fases da Estratégia</div>
+  <h2>Do zero ao escalável em 3 fases</h2>
+  <p>Cada fase tem objetivos específicos, canais prioritários e metas de receita. Não adianta querer escalar antes de ter a base sólida.</p>
+
+  <div class="phases">
+
+    <!-- FASE 1 -->
+    <div class="phase">
+      <div class="phase-dot filled">1</div>
+      <div class="phase-header">
+        <span class="phase-period">Abril — Junho 2026</span>
+        <span class="phase-tag base">Base</span>
+      </div>
+      <h3>Construção da Máquina Comercial</h3>
+      <p style="font-size:14px;color:var(--gray-mid);margin-bottom:0">Montar toda a infraestrutura antes de escalar. Sem base, qualquer investimento em mídia vira buraco.</p>
+      <div class="phase-body">
+        <div class="phase-block highlight">
+          <h4>Prioridades</h4>
+          <ul>
+            <li>Definir ICP — perfil ideal de cliente</li>
+            <li>Criar oferta principal com escopo claro</li>
+            <li>Montar CRM (Notion, Pipedrive ou similar)</li>
+            <li>Escrever script de 1ª abordagem e follow-up</li>
+            <li>Lançar conteúdo semanal no LinkedIn</li>
+            <li>Fechar 1–2 clientes piloto</li>
+          </ul>
+        </div>
+        <div class="phase-block">
+          <h4>Canais ativos</h4>
+          <ul>
+            <li>Outbound manual (DMs + email frio)</li>
+            <li>Instagram e LinkedIn orgânico</li>
+            <li>Indicações da rede existente</li>
+          </ul>
+          <div class="divider"></div>
+          <h4>Meta de receita</h4>
+          <ul>
+            <li>Abril: R$0–5k (estruturação)</li>
+            <li>Maio: R$5k–12k</li>
+            <li>Junho: R$12k–20k</li>
+          </ul>
+        </div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-item"><span>Meta trimestral</span><span>R$30k</span></div>
+        <div class="meta-item"><span>Clientes fechados</span><span>2–4</span></div>
+        <div class="meta-item"><span>Propostas enviadas</span><span>8–15</span></div>
+      </div>
+    </div>
+
+    <!-- FASE 2 -->
+    <div class="phase">
+      <div class="phase-dot filled">2</div>
+      <div class="phase-header">
+        <span class="phase-period">Julho — Setembro 2026</span>
+        <span class="phase-tag grow">Crescimento</span>
+      </div>
+      <h3>Aceleração com Tráfego Pago e Conteúdo</h3>
+      <p style="font-size:14px;color:var(--gray-mid);margin-bottom:0">Com a base validada e 2+ clientes entregando resultados, é hora de ligar o combustível pago.</p>
+      <div class="phase-body">
+        <div class="phase-block highlight">
+          <h4>Prioridades</h4>
+          <ul>
+            <li>Ativar Meta Ads com verba de R$1,5–3k/mês</li>
+            <li>Criar lead magnet (diagnóstico ou planilha grátis)</li>
+            <li>Escalar cadência outbound para 30 contatos/semana</li>
+            <li>Colher depoimentos dos clientes piloto</li>
+            <li>Criar página de vendas simples</li>
+            <li>Refinar playbook comercial com aprendizados</li>
+          </ul>
+        </div>
+        <div class="phase-block">
+          <h4>Canais ativos</h4>
+          <ul>
+            <li>Meta Ads (Instagram/Facebook)</li>
+            <li>Outbound estruturado com CRM</li>
+            <li>Conteúdo + cases de resultado</li>
+            <li>Indicações incentivadas</li>
+          </ul>
+          <div class="divider"></div>
+          <h4>Meta de receita</h4>
+          <ul>
+            <li>Julho: R$18k–25k</li>
+            <li>Agosto: R$20k–28k</li>
+            <li>Setembro: R$22k–30k</li>
+          </ul>
+        </div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-item"><span>Meta trimestral</span><span>R$70k</span></div>
+        <div class="meta-item"><span>Clientes fechados</span><span>5–8</span></div>
+        <div class="meta-item"><span>Leads gerados/mês</span><span>20–40</span></div>
+      </div>
+    </div>
+
+    <!-- FASE 3 -->
+    <div class="phase">
+      <div class="phase-dot">3</div>
+      <div class="phase-header">
+        <span class="phase-period">Outubro — Dezembro 2026</span>
+        <span class="phase-tag scale">Escala</span>
+      </div>
+      <h3>Recorrência, Expansão e Previsibilidade</h3>
+      <p style="font-size:14px;color:var(--gray-mid);margin-bottom:0">Consolidar recorrência com os clientes ativos, lançar uma oferta de maior ticket e criar previsibilidade de receita para 2027.</p>
+      <div class="phase-body">
+        <div class="phase-block highlight">
+          <h4>Prioridades</h4>
+          <ul>
+            <li>Lançar oferta premium (R$15–30k)</li>
+            <li>Criar programa de retainer mensal</li>
+            <li>Produzir conteúdo de autoridade mais denso</li>
+            <li>Expandir LinkedIn Ads</li>
+            <li>Documentar todos os processos para escalar</li>
+            <li>Planejar 2027 com pipeline existente</li>
+          </ul>
+        </div>
+        <div class="phase-block">
+          <h4>Canais ativos</h4>
+          <ul>
+            <li>Meta Ads + LinkedIn Ads</li>
+            <li>Funil de conteúdo maduro</li>
+            <li>Base de clientes para upsell</li>
+            <li>Programa de indicação estruturado</li>
+          </ul>
+          <div class="divider"></div>
+          <h4>Meta de receita</h4>
+          <ul>
+            <li>Outubro: R$25k–35k</li>
+            <li>Novembro: R$25k–35k</li>
+            <li>Dezembro: R$25k–40k</li>
+          </ul>
+        </div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-item"><span>Meta trimestral</span><span>R$80k</span></div>
+        <div class="meta-item"><span>Clientes ativos</span><span>10–15</span></div>
+        <div class="meta-item"><span>Receita recorrente</span><span>40%+</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CALENDÁRIO MENSAL -->
+<section>
+  <div class="section-label">04 — Calendário de Execução</div>
+  <h2>O que fazer a cada mês</h2>
+  <p>Mês a mês, com foco, meta e ação principal. Sem dispersão, sem improvisar.</p>
+
+  <div class="monthly-table-wrap">
+    <table class="monthly">
+      <thead>
+        <tr>
+          <th>Mês</th>
+          <th>Fase</th>
+          <th>Foco Principal</th>
+          <th>Ação Crítica do Mês</th>
+          <th>Meta de Receita</th>
+          <th>Leads Mínimos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Abril</strong></td>
+          <td><span class="month-badge badge-base">Base</span></td>
+          <td>Estruturação total: ICP, oferta, CRM, scripts</td>
+          <td>Montar e ativar CRM + enviar 1ªs 20 abordagens outbound</td>
+          <td>R$0–5k</td>
+          <td>5 conversas</td>
+        </tr>
+        <tr>
+          <td><strong>Maio</strong></td>
+          <td><span class="month-badge badge-base">Base</span></td>
+          <td>1ºs fechamentos + validação do processo de proposta</td>
+          <td>Fechar 1 cliente usando o Método Proposta Fechada</td>
+          <td>R$5k–12k</td>
+          <td>10 conversas</td>
+        </tr>
+        <tr>
+          <td><strong>Junho</strong></td>
+          <td><span class="month-badge badge-base">Base</span></td>
+          <td>Otimizar entrega + gerar primeiros cases e depoimentos</td>
+          <td>Documentar resultado do 1º cliente + criar post de case</td>
+          <td>R$12k–20k</td>
+          <td>12 conversas</td>
+        </tr>
+        <tr>
+          <td><strong>Julho</strong></td>
+          <td><span class="month-badge badge-grow">Crescimento</span></td>
+          <td>Ativar tráfego pago com base em oferta validada</td>
+          <td>Lançar Meta Ads com verba inicial de R$1.500/mês</td>
+          <td>R$18k–25k</td>
+          <td>20 leads</td>
+        </tr>
+        <tr>
+          <td><strong>Agosto</strong></td>
+          <td><span class="month-badge badge-grow">Crescimento</span></td>
+          <td>Escalar outbound + otimizar anúncios com dados reais</td>
+          <td>30 contatos outbound/semana + A/B nos criativos</td>
+          <td>R$20k–28k</td>
+          <td>25 leads</td>
+        </tr>
+        <tr>
+          <td><strong>Setembro</strong></td>
+          <td><span class="month-badge badge-grow">Crescimento</span></td>
+          <td>Pipeline saudável + consolidar proposta de valor</td>
+          <td>Criar lead magnet (diagnóstico gratuito ou planilha)</td>
+          <td>R$22k–30k</td>
+          <td>30 leads</td>
+        </tr>
+        <tr>
+          <td><strong>Outubro</strong></td>
+          <td><span class="month-badge badge-scale">Escala</span></td>
+          <td>Lançar oferta premium + iniciar retainers mensais</td>
+          <td>1ª proposta de R$15k+ usando dados de resultado</td>
+          <td>R$25k–35k</td>
+          <td>35 leads</td>
+        </tr>
+        <tr>
+          <td><strong>Novembro</strong></td>
+          <td><span class="month-badge badge-scale">Escala</span></td>
+          <td>Expandir LinkedIn + consolidar programa de indicação</td>
+          <td>Ativar LinkedIn Ads + criar programa referral formal</td>
+          <td>R$25k–35k</td>
+          <td>40 leads</td>
+        </tr>
+        <tr>
+          <td><strong>Dezembro</strong></td>
+          <td><span class="month-badge badge-scale">Escala</span></td>
+          <td>Fechar 2026 com força e planejar 2027</td>
+          <td>Montar pipeline de janeiro + renovar contratos ativos</td>
+          <td>R$25k–40k</td>
+          <td>30 leads</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PROJEÇÃO FINANCEIRA -->
+<section>
+  <div class="section-label">05 — Projeção Financeira</div>
+  <h2>Receita esperada por fase</h2>
+  <p>Projeção conservadora com ticket médio de R$7,5k (entre R$4,5k e R$15k). Revisável conforme resultados reais.</p>
+
+  <div class="monthly-table-wrap">
+    <table class="revenue">
+      <thead>
+        <tr>
+          <th>Período</th>
+          <th>Receita Mín.</th>
+          <th>Receita Máx.</th>
+          <th>Clientes/mês</th>
+          <th>Ticket Médio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Fase 1 — Base (Abr–Jun)</td>
+          <td>R$25k</td>
+          <td>R$50k</td>
+          <td>1–2</td>
+          <td>R$5–9k</td>
+        </tr>
+        <tr>
+          <td>Fase 2 — Crescimento (Jul–Set)</td>
+          <td>R$90k</td>
+          <td>R$120k</td>
+          <td>2–4</td>
+          <td>R$7–12k</td>
+        </tr>
+        <tr>
+          <td>Fase 3 — Escala (Out–Dez)</td>
+          <td>R$150k</td>
+          <td>R$150k</td>
+          <td>3–6</td>
+          <td>R$9–20k</td>
+        </tr>
+        <tr>
+          <td>Total 2026 (Abr–Dez)</td>
+          <td class="val-pos">R$252k</td>
+          <td class="val-pos">R$320k</td>
+          <td>12–20</td>
+          <td>R$7,5k</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="font-size:13px;color:var(--gray-mid);margin-top:16px;">* Não inclui receita de outros serviços da NUVO (criação de conteúdo, audiovisual, etc.). Os números acima são apenas da vertical de processos comerciais e CRM.</p>
+</section>
+
+<!-- CANAIS -->
+<section>
+  <div class="section-label">06 — Canais de Aquisição</div>
+  <h2>Como a NUVO vai gerar clientes</h2>
+  <p>Três canais rodando em paralelo, cada um com papel específico na jornada do cliente.</p>
+
+  <div class="channels-grid">
+    <div class="channel-card">
+      <div class="channel-icon">📤</div>
+      <div class="channel-pct">40%</div>
+      <h3>Outbound Ativo</h3>
+      <p style="font-size:13px;color:var(--gray-mid)">O canal mais rápido para os primeiros clientes. Prospecção manual até a base estar validada, depois semi-automatizada.</p>
+      <ul>
+        <li>DM no Instagram/LinkedIn</li>
+        <li>Email frio com personalização</li>
+        <li>30+ contatos/semana (fase 2)</li>
+        <li>Cadência de 5–7 touchpoints</li>
+        <li>CRM registrando tudo</li>
+      </ul>
+    </div>
+    <div class="channel-card">
+      <div class="channel-icon">📱</div>
+      <div class="channel-pct">35%</div>
+      <h3>Conteúdo + Inbound</h3>
+      <p style="font-size:13px;color:var(--gray-mid)">Construção de autoridade que aquece o pipeline de outbound e gera leads orgânicos com o tempo.</p>
+      <ul>
+        <li>3–4 posts/semana no Instagram</li>
+        <li>2 artigos/semana no LinkedIn</li>
+        <li>Cases de resultado reais</li>
+        <li>Vídeos curtos de processo</li>
+        <li>Lives e Q&amp;A mensais</li>
+      </ul>
+    </div>
+    <div class="channel-card">
+      <div class="channel-icon">🎯</div>
+      <div class="channel-pct">25%</div>
+      <h3>Tráfego Pago</h3>
+      <p style="font-size:13px;color:var(--gray-mid)">Ativado na Fase 2 quando a oferta estiver validada. Amplifica o que já funciona, não testa no escuro.</p>
+      <ul>
+        <li>Meta Ads (Jul+): R$1,5–3k/mês</li>
+        <li>LinkedIn Ads (Out+): R$2–4k/mês</li>
+        <li>Retargeting para visitantes</li>
+        <li>Lead magnet como isca</li>
+        <li>Pixel instalado desde abril</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section>
+  <div class="section-label">07 — Ofertas</div>
+  <h2>O que a NUVO vai vender</h2>
+  <p>Três camadas de oferta para diferentes momentos do cliente — da entrada até o compromisso total.</p>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-num">R$0</div>
+      <div class="card-label">Isca / Entrada</div>
+      <h3>Diagnóstico Comercial Gratuito</h3>
+      <p>30 min de análise do processo atual do cliente. Gera autoridade, qualifica o lead e abre a conversa de venda.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">R$4,5–9k</div>
+      <div class="card-label">Oferta Principal</div>
+      <h3>Implementação de Processo Comercial</h3>
+      <p>Os 4 protocolos (investigação, proposta, comprometimento, fechamento) + playbook + treinamento do time. Projeto de 30–60 dias.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">R$2–4k<span class="unit">/mês</span></div>
+      <div class="card-label">Recorrência</div>
+      <h3>Acompanhamento Mensal</h3>
+      <p>Suporte contínuo após implementação: análise de métricas, ajustes de processo e treinamentos. Receita previsível para a NUVO.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">R$15–30k</div>
+      <div class="card-label">Premium (Fase 3)</div>
+      <h3>Reestruturação Comercial Completa</h3>
+      <p>Para empresas maiores: diagnóstico profundo, reestruturação total do funil, CRM, time, scripts e treinamento intensivo. Lançar em outubro.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KPIs -->
+<section>
+  <div class="section-label">08 — Indicadores</div>
+  <h2>O que medir toda semana</h2>
+  <p>Sem número, sem gestão. Esses são os KPIs que determinam se a estratégia está funcionando ou precisa de ajuste.</p>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-val">30+</div>
+      <div class="kpi-name">Contatos outbound/semana</div>
+      <div class="kpi-freq">Meta fase 2+</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">20%</div>
+      <div class="kpi-name">Taxa de resposta outbound</div>
+      <div class="kpi-freq">Benchmarks do setor</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">40%</div>
+      <div class="kpi-name">Taxa de fechamento</div>
+      <div class="kpi-freq">Com proposta fechada</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">≤7d</div>
+      <div class="kpi-name">Tempo resposta → reunião</div>
+      <div class="kpi-freq">Ciclo de vendas</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">4</div>
+      <div class="kpi-name">Posts de conteúdo/semana</div>
+      <div class="kpi-freq">Instagram + LinkedIn</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">R$3</div>
+      <div class="kpi-name">Custo por lead (CPL)</div>
+      <div class="kpi-freq">Meta tráfego pago</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">5+</div>
+      <div class="kpi-name">Propostas ativas no pipeline</div>
+      <div class="kpi-freq">Meta mensal</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">NPS</div>
+      <div class="kpi-name">Satisfação dos clientes</div>
+      <div class="kpi-freq">A cada entrega</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIMEIROS 30 DIAS -->
+<section>
+  <div class="section-label">09 — Primeiros 30 Dias</div>
+  <h2>O que fazer agora, em abril</h2>
+  <p>O mês de abril é o mês de fundação. Não tente vender antes de ter a casa arrumada — mas tampoco passe o mês só estruturando. Execução e estrutura acontecem em paralelo.</p>
+
+  <div class="actions-cols">
+    <div class="action-group">
+      <h3>Semana 1–2 — Estruturar</h3>
+      <div class="action-item">
+        <div class="action-num">1</div>
+        <p><strong>Definir ICP com precisão.</strong> Segmento, porte, cargo do decisor, dores específicas. Sem isso, toda prospecção é desperdício.</p>
+      </div>
+      <div class="action-item">
+        <div class="action-num">2</div>
+        <p><strong>Montar o CRM.</strong> Pode ser Notion gratuito ou Pipedrive. O que importa é ter pipeline visível: lead → conversa → proposta → fechado.</p>
+      </div>
+      <div class="action-item">
+        <div class="action-num">3</div>
+        <p><strong>Criar a oferta principal com escopo fechado.</strong> Entregáveis, prazo, preço e o que não está incluído. Proposta que não tem escopo claro não fecha.</p>
+      </div>
+      <div class="action-item">
+        <div class="action-num">4</div>
+        <p><strong>Instalar o pixel do Meta.</strong> Mesmo que os anúncios comecem só em julho, o pixel precisa estar coletando dados desde agora.</p>
+      </div>
+    </div>
+    <div class="action-group">
+      <h3>Semana 2–4 — Executar</h3>
+      <div class="action-item">
+        <div class="action-num">5</div>
+        <p><strong>Enviar as primeiras 40 abordagens outbound.</strong> 10/dia, personalizado, com contexto real. DM no Instagram ou LinkedIn é o canal mais rápido.</p>
+      </div>
+      <div class="action-item">
+        <div class="action-num">6</div>
+        <p><strong>Publicar 2 posts de autoridade por semana.</strong> Tema: processo comercial, fechamento, CRM. Não precisa ser perfeito — precisa ser constante.</p>
+      </div>
+      <div class="action-item">
+        <div class="action-num">7</div>
+        <p><strong>Agendar diagnósticos gratuitos.</strong> Qualquer lead que responder ao outbound entra no diagnóstico — sem diagnóstico, não há proposta.</p>
+      </div>
+      <div class="action-item">
+        <div class="action-num">8</div>
+        <p><strong>Fechar a 1ª proposta usando o método documentado.</strong> Apresentação presencial ou por vídeo, com roteiro de comprometimento antes de enviar o PDF.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="logo-f">núvo</div>
+    <p>Estratégia de Negócio 2026 — Confidencial</p>
+    <p style="margin-top:6px">Documento elaborado para uso interno. Revisável a cada trimestre.</p>
+  </div>
+  <div class="contacts">
+    <p style="opacity:0.4;font-size:12px;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;">Contatos</p>
+    <a href="/cdn-cgi/l/email-protection#a3cdcad7cbdac2e3d0ccceccd0cdd6d5cc8dc0ccce8dc1d1"><span class="__cf_email__" data-cfemail="355b5c415d4c5475465a585a465b40435a1b565a581b5747">[email&#160;protected]</span></a>
+    <a href="/cdn-cgi/l/email-protection#187a7179767b79586b7775776b766d6e77367b7775367a6a"><span class="__cf_email__" data-cfemail="f89a9199969
